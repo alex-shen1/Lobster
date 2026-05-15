@@ -1,0 +1,24 @@
+{
+  "name": "lobster",
+  "version": "0.2.0",
+  "description": "Personal MCP server that exposes home-automation chores (Avalon tennis booking, etc.) to Claude.",
+  "private": true,
+  "type": "module",
+  "main": "src/mcp-server.js",
+  "scripts": {
+    "start": "node src/mcp-server.js",
+    "start:stdio": "MCP_TRANSPORT=stdio node src/mcp-server.js",
+    "explore": "node src/tools/_explore.js",
+    "reserve": "node src/cli/reserve.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "playwright": "^1.48.0",
+    "zod": "^3.23.8"
+  }
+}

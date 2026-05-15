@@ -1,0 +1,33 @@
+[Unit]
+Description=Lobster MCP server
+Documentation=https://github.com/your/lobster
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=/usr/bin/node src/mcp-server.js
+Restart=on-failure
+RestartSec=5s
+
+# dotenv reads .env from WorkingDirectory; PATH is needed so Playwright can spawn chromium.
+Environment=NODE_ENV=production
+Environment=MCP_TRANSPORT=http
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# Stdout/stderr go to journald — view with `journalctl -u lobster -f`.
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lobster
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__INSTALL_DIR__/screenshots __INSTALL_DIR__/explore-output
+
+[Install]
+WantedBy=multi-user.target
